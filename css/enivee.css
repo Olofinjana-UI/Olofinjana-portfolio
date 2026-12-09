@@ -2199,3 +2199,16 @@ body {
     animation-iteration-count: 1 !important;
   }
 }
+/* Consistent arrow styling */
+.arrow-icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+  vertical-align: -0.12em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
