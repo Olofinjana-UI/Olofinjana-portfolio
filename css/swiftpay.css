@@ -1,0 +1,2003 @@
+
+/* =========================================================
+   SWIFTPAY — CASE STUDY
+   PRECIOUS O.
+   Refined editorial fintech experience
+========================================================= */
+
+
+/* 01. ROOT & RESET */
+
+.swiftpay-page {
+  --sp-bg: #111118;
+  --sp-bg-soft: #181722;
+  --sp-plum: #252333;
+  --sp-plum-light: #302b43;
+
+  --sp-lavender: #b7a2f5;
+  --sp-lavender-soft: #ded7f2;
+
+  --sp-ivory: #eeeaf2;
+  --sp-white: #f8f6fb;
+
+  --sp-muted: #aaa5b5;
+  --sp-dark-muted: #716d7c;
+
+  --sp-border: rgba(255, 255, 255, 0.11);
+  --sp-light-border: rgba(35, 30, 50, 0.12);
+
+  --sp-font: "DM Sans", sans-serif;
+  --sp-display: "Space Grotesk", sans-serif;
+
+  --sp-width: 1250px;
+
+  margin: 0;
+  min-height: 100%;
+  background: var(--sp-bg);
+  color: var(--sp-white);
+  font-family: var(--sp-font);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: clip;
+  overflow-y: visible;
+  scroll-behavior: smooth;
+}
+
+.swiftpay-page *,
+.swiftpay-page *::before,
+.swiftpay-page *::after {
+  box-sizing: border-box;
+}
+
+.swiftpay-page img {
+  display: block;
+  max-width: 100%;
+}
+
+.swiftpay-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.swiftpay-page h1,
+.swiftpay-page h2,
+.swiftpay-page h3,
+.swiftpay-page p {
+  margin-top: 0;
+}
+
+.swiftpay-page h1,
+.swiftpay-page h2,
+.swiftpay-page h3 {
+  font-family: var(--sp-display);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.swiftpay-page ::selection {
+  color: var(--sp-bg);
+  background: var(--sp-lavender);
+}
+
+.swiftpay-page section[id] {
+  scroll-margin-top: 30px;
+}
+
+
+/* 02. NAVIGATION */
+
+.swiftpay-nav {
+  width: 100%;
+  min-height: 86px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--sp-border);
+  background: rgba(17, 17, 24, 0.94);
+  position: relative;
+  z-index: 5;
+}
+
+.swiftpay-logo,
+.swiftpay-footer .footer-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(183, 162, 245, 0.55);
+  border-radius: 50%;
+  color: var(--sp-lavender);
+  font-family: var(--sp-display);
+  font-size: 23px;
+  font-weight: 700;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.swiftpay-logo:hover,
+.swiftpay-footer .footer-logo:hover {
+  background: var(--sp-lavender);
+  color: var(--sp-bg);
+  transform: rotate(-8deg);
+}
+
+.swiftpay-nav .back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sp-muted);
+  font-size: 13px;
+  transition: color 0.3s ease;
+}
+
+.swiftpay-nav .back-link span {
+  color: var(--sp-lavender);
+  font-size: 19px;
+  transition: transform 0.3s ease;
+}
+
+.swiftpay-nav .back-link:hover {
+  color: var(--sp-white);
+}
+
+.swiftpay-nav .back-link:hover span {
+  transform: translateX(-5px);
+}
+
+
+/* 03. HERO */
+
+.swiftpay-hero {
+  min-height: 710px;
+  padding: 90px 8% 28px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(
+      ellipse at 76% 48%,
+      rgba(103, 82, 150, 0.16),
+      transparent 36%
+    ),
+    linear-gradient(
+      135deg,
+      #111118 0%,
+      #171522 55%,
+      #1d1928 100%
+    );
+  overflow: hidden;
+}
+
+.swiftpay-hero::before {
+  content: "";
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  position: absolute;
+  top: -300px;
+  left: -210px;
+  border: 1px solid rgba(183, 162, 245, 0.08);
+  pointer-events: none;
+}
+
+.swiftpay-hero-inner {
+  width: 100%;
+  max-width: var(--sp-width);
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1fr 0.95fr;
+  align-items: center;
+  gap: 65px;
+}
+
+.swiftpay-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 590px;
+}
+
+.swiftpay-hero .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 27px;
+  color: var(--sp-lavender);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.swiftpay-hero .eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sp-lavender);
+  box-shadow: 0 0 14px rgba(183, 162, 245, 0.7);
+}
+
+.swiftpay-hero h1 {
+  margin-bottom: 24px;
+  font-size: clamp(76px, 10vw, 135px);
+  font-weight: 600;
+  letter-spacing: -0.09em;
+  line-height: 0.92;
+}
+
+.swiftpay-hero h1 span {
+  color: var(--sp-lavender);
+}
+
+.swiftpay-hero .hero-description {
+  max-width: 475px;
+  margin-bottom: 29px;
+  color: #c3becb;
+  font-size: 17px;
+  line-height: 1.85;
+}
+
+.swiftpay-hero .hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 52px;
+}
+
+.swiftpay-hero .hero-tags span {
+  padding: 8px 14px;
+  border: 1px solid rgba(183, 162, 245, 0.22);
+  border-radius: 30px;
+  color: #d4c9ed;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.swiftpay-hero .hero-tags span:hover {
+  border-color: rgba(183, 162, 245, 0.55);
+  background: rgba(183, 162, 245, 0.08);
+}
+
+.swiftpay-hero .hero-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  color: var(--sp-white);
+  font-size: 12px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.swiftpay-hero .hero-scroll span {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(183, 162, 245, 0.45);
+  border-radius: 50%;
+  color: var(--sp-lavender);
+  font-size: 17px;
+  transition: 0.3s ease;
+}
+
+.swiftpay-hero .hero-scroll:hover {
+  color: var(--sp-lavender);
+}
+
+.swiftpay-hero .hero-scroll:hover span {
+  color: var(--sp-bg);
+  background: var(--sp-lavender);
+  transform: translateY(4px);
+}
+
+
+/* 04. HERO ORBIT */
+
+.swiftpay-hero-visual {
+  width: min(100%, 490px);
+  aspect-ratio: 1;
+  margin: auto;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.swiftpay-orbit {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid rgba(183, 162, 245, 0.22);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.swiftpay-hero-visual .orbit-one {
+  width: 88%;
+  height: 88%;
+  border-style: dashed;
+  animation: swiftpay-spin 55s linear infinite;
+}
+
+.swiftpay-hero-visual .orbit-two {
+  width: 70%;
+  height: 70%;
+  border-color: rgba(183, 162, 245, 0.42);
+  box-shadow: 0 0 55px rgba(183, 162, 245, 0.08);
+}
+
+.swiftpay-hero-visual .orbit-three {
+  width: 52%;
+  height: 52%;
+  border-color: rgba(222, 215, 242, 0.34);
+  background:
+    radial-gradient(
+      circle,
+      rgba(183, 162, 245, 0.16),
+      rgba(183, 162, 245, 0.025) 70%
+    );
+}
+
+.swiftpay-hero-symbol {
+  width: 190px;
+  height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(222, 215, 242, 0.34);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #342d49, #1b1928 75%);
+  box-shadow:
+    0 0 60px rgba(183, 162, 245, 0.13),
+    inset 0 0 35px rgba(183, 162, 245, 0.09);
+  position: relative;
+  z-index: 2;
+}
+
+.swiftpay-hero-symbol .symbol-mark {
+  color: var(--sp-lavender);
+  font-family: var(--sp-display);
+  font-size: 66px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.swiftpay-hero-symbol .symbol-name {
+  margin-top: 7px;
+  color: var(--sp-white);
+  font-family: var(--sp-display);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.swiftpay-hero-symbol .symbol-caption {
+  margin-top: 5px;
+  color: #aaa1ba;
+  font-size: 8px;
+  letter-spacing: 0.03em;
+}
+
+.swiftpay-orbit-label {
+  position: absolute;
+  color: #b7a2d6;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+}
+
+.swiftpay-hero-visual .orbit-label-top {
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.swiftpay-hero-visual .orbit-label-bottom {
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.swiftpay-hero-visual .orbit-spark {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  position: absolute;
+  background: var(--sp-lavender);
+  box-shadow: 0 0 17px rgba(183, 162, 245, 0.85);
+}
+
+.swiftpay-hero-visual .spark-one {
+  top: 20%;
+  right: 21%;
+}
+
+.swiftpay-hero-visual .spark-two {
+  bottom: 25%;
+  left: 13%;
+  width: 5px;
+  height: 5px;
+}
+
+.swiftpay-hero-visual .spark-three {
+  top: 48%;
+  right: 5%;
+  width: 4px;
+  height: 4px;
+}
+
+@keyframes swiftpay-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.swiftpay-hero-bottom {
+  width: 100%;
+  max-width: var(--sp-width);
+  margin: 75px auto 0;
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid var(--sp-border);
+  color: #898494;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+
+/* 05. SHARED SECTION STYLES */
+
+.swiftpay-section {
+  padding: 115px 10%;
+  position: relative;
+}
+
+.swiftpay-section > * {
+  max-width: 100%;
+}
+
+.swiftpay-section .section-heading {
+  margin-bottom: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.swiftpay-section .section-number {
+  color: var(--sp-lavender);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.swiftpay-section .section-kicker {
+  margin: 0;
+  color: var(--sp-muted);
+  font-size: 12px;
+}
+
+.swiftpay-section h2 {
+  font-size: clamp(38px, 5.5vw, 70px);
+  font-weight: 500;
+}
+
+.swiftpay-section h2 span {
+  color: var(--sp-lavender);
+}
+
+
+/* 06. OVERVIEW */
+
+.overview-section {
+  background: var(--sp-ivory);
+  color: #24212c;
+}
+
+.overview-section .section-number {
+  color: #76629e;
+}
+
+.overview-section .section-kicker {
+  color: #77717f;
+}
+
+.overview-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.8fr;
+  align-items: start;
+  gap: 90px;
+}
+
+.overview-intro h2 {
+  margin-bottom: 0;
+  font-size: clamp(46px, 6vw, 76px);
+  font-weight: 500;
+}
+
+.overview-intro h2 span {
+  color: #8067b3;
+}
+
+.overview-copy {
+  padding-top: 9px;
+}
+
+.overview-copy p {
+  margin-bottom: 20px;
+  color: #65606e;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.project-meta-grid {
+  margin-top: 75px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--sp-light-border);
+  border-bottom: 1px solid var(--sp-light-border);
+}
+
+.meta-card {
+  min-width: 0;
+  min-height: 175px;
+  padding: 27px 23px 27px 0;
+  border-right: 1px solid var(--sp-light-border);
+}
+
+.meta-card:not(:first-child) {
+  padding-left: 24px;
+}
+
+.meta-card:last-child {
+  border-right: 0;
+}
+
+.meta-label {
+  display: block;
+  margin-bottom: 19px;
+  color: #8b7aa7;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+}
+
+.meta-card h3 {
+  margin-bottom: 9px;
+  color: #292532;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.meta-card p {
+  margin-bottom: 0;
+  color: #77717f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* 07. CHALLENGE */
+
+.challenge-section {
+  background:
+    radial-gradient(
+      ellipse at 0% 100%,
+      rgba(112, 86, 160, 0.13),
+      transparent 40%
+    ),
+    var(--sp-bg-soft);
+}
+
+.challenge-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr;
+  align-items: start;
+  gap: 100px;
+}
+
+.challenge-title h2 {
+  max-width: 570px;
+  margin-bottom: 0;
+  font-size: clamp(46px, 6vw, 76px);
+}
+
+.challenge-title h2 span {
+  color: var(--sp-lavender);
+}
+
+.challenge-content > p {
+  margin-bottom: 22px;
+  color: #b8b3c1;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.challenge-note {
+  margin-top: 37px;
+  padding: 25px;
+  display: flex;
+  align-items: flex-start;
+  gap: 19px;
+  border: 1px solid rgba(183, 162, 245, 0.2);
+  border-radius: 13px;
+  background: rgba(183, 162, 245, 0.055);
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
+}
+
+.challenge-note:hover {
+  border-color: rgba(183, 162, 245, 0.4);
+  background: rgba(183, 162, 245, 0.08);
+}
+
+.challenge-note .note-icon {
+  width: 37px;
+  height: 37px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(183, 162, 245, 0.13);
+  color: var(--sp-lavender);
+  font-size: 19px;
+}
+
+.challenge-note strong {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--sp-white);
+  font-size: 13px;
+}
+
+.challenge-note p {
+  margin-bottom: 0;
+  color: #aaa4b4;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* 08. DESIGN OBJECTIVES */
+
+.objectives-section {
+  background: #e9e5ef;
+  color: #25212e;
+}
+
+.objectives-section .section-number {
+  color: #7964a3;
+}
+
+.objectives-section .section-kicker {
+  color: #77717f;
+}
+
+.section-main-title {
+  margin-bottom: 65px;
+  font-size: clamp(42px, 6vw, 73px) !important;
+}
+
+.section-main-title span {
+  color: #8a72b6 !important;
+}
+
+.objectives-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.objective-card {
+  min-width: 0;
+  min-height: 295px;
+  padding: 25px 23px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(44, 36, 57, 0.13);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.objective-card:hover {
+  transform: translateY(-7px);
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 35px rgba(48, 37, 67, 0.07);
+}
+
+.objective-index {
+  color: #8c7ba6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.objective-icon {
+  width: 46px;
+  height: 46px;
+  margin: 31px 0 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ded5ed;
+  color: #765b9f;
+  font-size: 21px;
+}
+
+.objective-card h3 {
+  margin-bottom: 11px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.objective-card p {
+  margin-bottom: 0;
+  color: #77717f;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+
+/* 09. DESIGN APPROACH */
+
+.approach-section {
+  background: var(--sp-bg);
+}
+
+.approach-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1fr;
+  gap: 110px;
+}
+
+.approach-intro h2 {
+  margin-bottom: 25px;
+  font-size: clamp(43px, 5.5vw, 68px);
+}
+
+.approach-intro > p {
+  max-width: 390px;
+  color: var(--sp-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.approach-steps {
+  border-top: 1px solid var(--sp-border);
+}
+
+.approach-step {
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 22px;
+  border-bottom: 1px solid var(--sp-border);
+  transition: padding-left 0.3s ease;
+}
+
+.approach-step:hover {
+  padding-left: 7px;
+}
+
+.approach-step .step-number {
+  color: var(--sp-lavender);
+  font-family: var(--sp-display);
+  font-size: 14px;
+}
+
+.approach-step h3 {
+  margin-bottom: 9px;
+  color: var(--sp-white);
+  font-size: 19px;
+  font-weight: 500;
+}
+
+.approach-step p {
+  max-width: 470px;
+  margin-bottom: 0;
+  color: #aaa5b3;
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+
+/* 10. USER JOURNEY */
+
+.journey-section {
+  background: #211d2c;
+}
+
+.journey-heading {
+  margin-bottom: 70px;
+  display: grid;
+  grid-template-columns: 1fr 0.7fr;
+  align-items: end;
+  gap: 60px;
+}
+
+.journey-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(48px, 6vw, 77px);
+}
+
+.journey-heading h2 span {
+  color: var(--sp-lavender);
+}
+
+.journey-heading > p {
+  max-width: 440px;
+  margin-bottom: 7px;
+  color: #b9b3c4;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.journey-track {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  position: relative;
+}
+
+.journey-track::before {
+  content: "";
+  height: 1px;
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  right: 24px;
+  background: linear-gradient(
+    90deg,
+    rgba(183, 162, 245, 0.8),
+    rgba(183, 162, 245, 0.16)
+  );
+}
+
+.journey-step {
+  min-width: 0;
+  padding-right: 17px;
+  position: relative;
+}
+
+.journey-count {
+  display: block;
+  margin-bottom: 17px;
+  color: #9588b1;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.journey-marker {
+  width: 49px;
+  height: 49px;
+  margin-bottom: 25px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(183, 162, 245, 0.5);
+  border-radius: 50%;
+  background: #292436;
+  color: var(--sp-lavender);
+  font-size: 18px;
+  position: relative;
+  z-index: 1;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.journey-step:hover .journey-marker {
+  background: var(--sp-lavender);
+  color: #211d2c;
+  transform: translateY(-4px);
+  box-shadow: 0 0 24px rgba(183, 162, 245, 0.2);
+}
+
+.journey-step h3 {
+  margin-bottom: 10px;
+  color: var(--sp-white);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.journey-step p {
+  max-width: 160px;
+  margin-bottom: 0;
+  color: #aaa4b5;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.journey-disclaimer {
+  margin: 45px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--sp-border);
+  color: #898392;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+
+/* 11. SCREEN SHOWCASE */
+
+.showcase-section {
+  background: var(--sp-ivory);
+  color: #25212e;
+}
+
+.showcase-section .section-number {
+  color: #7964a3;
+}
+
+.showcase-section .section-kicker {
+  color: #77717f;
+}
+
+.showcase-heading {
+  margin-bottom: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 55px;
+}
+
+.showcase-heading h2 {
+  margin-bottom: 0;
+  font-size: clamp(47px, 6vw, 76px);
+}
+
+.showcase-heading h2 span {
+  color: #856bb2;
+}
+
+.showcase-heading > p {
+  max-width: 350px;
+  margin-bottom: 7px;
+  color: #77717f;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.screen-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 55px 28px;
+  align-items: start;
+}
+
+.screen-card {
+  min-width: 0;
+}
+
+.screen-card-featured {
+  grid-column: span 2;
+}
+
+.screen-image {
+  min-height: 350px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(48, 39, 62, 0.08);
+  border-radius: 15px;
+  background:
+    radial-gradient(
+      circle at 50% 45%,
+      rgba(183, 162, 245, 0.25),
+      transparent 50%
+    ),
+    #dcd5e7;
+  overflow: hidden;
+}
+
+.screen-card-featured .screen-image {
+  min-height: 520px;
+  padding: 45px;
+  background:
+    radial-gradient(
+      ellipse at 50% 50%,
+      rgba(183, 162, 245, 0.28),
+      transparent 56%
+    ),
+    #d7cfe4;
+}
+
+.screen-image img {
+  width: auto;
+  max-width: 100%;
+  max-height: 440px;
+  object-fit: contain;
+  border-radius: 9px;
+  filter: drop-shadow(0 18px 28px rgba(38, 28, 55, 0.16));
+  transition: transform 0.5s ease;
+}
+
+.screen-card-featured .screen-image img {
+  max-height: 445px;
+}
+
+.screen-card:hover .screen-image img {
+  transform: translateY(-6px);
+}
+
+.screen-caption {
+  padding: 20px 2px 0;
+  display: grid;
+  grid-template-columns: 125px minmax(0, 1fr);
+  gap: 15px;
+}
+
+.screen-caption > span {
+  padding-top: 5px;
+  color: #8b78ac;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.screen-caption h3 {
+  margin-bottom: 6px;
+  color: #2a2632;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.screen-caption p {
+  margin-bottom: 0;
+  color: #77717f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+
+/* 12. DESIGN CONSIDERATIONS */
+
+.considerations-section {
+  background: var(--sp-bg-soft);
+}
+
+.considerations-layout {
+  display: grid;
+  grid-template-columns: 0.8fr 1fr;
+  gap: 100px;
+}
+
+.considerations-intro h2 {
+  margin-bottom: 25px;
+  font-size: clamp(43px, 5.5vw, 68px);
+}
+
+.considerations-intro h2 span {
+  color: var(--sp-lavender);
+}
+
+.considerations-intro > p {
+  max-width: 390px;
+  color: var(--sp-muted);
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.considerations-list {
+  border-top: 1px solid var(--sp-border);
+}
+
+.consideration-item {
+  padding: 23px 0;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) 25px;
+  align-items: start;
+  gap: 15px;
+  border-bottom: 1px solid var(--sp-border);
+}
+
+.consideration-item > span:first-child {
+  padding-top: 3px;
+  color: var(--sp-lavender);
+  font-size: 10px;
+}
+
+.consideration-item h3 {
+  margin-bottom: 7px;
+  color: var(--sp-white);
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.consideration-item p {
+  max-width: 400px;
+  margin-bottom: 0;
+  color: #aaa5b3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.consideration-arrow {
+  color: #9285aa;
+  font-size: 17px;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.consideration-item:hover .consideration-arrow {
+  color: var(--sp-lavender);
+  transform: translate(3px, -3px);
+}
+
+
+/* 13. OUTCOME */
+
+.outcome-section {
+  background: #e9e5ef;
+  color: #25212e;
+}
+
+.outcome-section .section-number {
+  color: #7964a3;
+}
+
+.outcome-section .section-kicker {
+  color: #77717f;
+}
+
+.outcome-layout {
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.outcome-label {
+  display: block;
+  margin-bottom: 22px;
+  color: #8873b0;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.outcome-copy h2 {
+  max-width: 620px;
+  margin-bottom: 27px;
+  font-size: clamp(43px, 5.5vw, 69px);
+}
+
+.outcome-copy h2 span {
+  color: #8068ad;
+}
+
+.outcome-copy > p {
+  max-width: 570px;
+  color: #6f6978;
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.outcome-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.outcome-stat {
+  min-height: 155px;
+  padding: 23px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(44, 36, 57, 0.13);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.35);
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease;
+}
+
+.outcome-stat:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.outcome-stat:first-child {
+  grid-column: span 2;
+}
+
+.outcome-stat strong {
+  color: #8068ad;
+  font-family: var(--sp-display);
+  font-size: 51px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.outcome-stat span {
+  color: #6f6978;
+  font-size: 11px;
+}
+
+.outcome-disclaimer {
+  margin: 35px 0 0;
+  padding-top: 17px;
+  border-top: 1px solid var(--sp-light-border);
+  color: #89818f;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+
+/* 14. REFLECTION */
+
+.reflection-section {
+  background:
+    radial-gradient(
+      ellipse at 80% 40%,
+      rgba(122, 93, 173, 0.13),
+      transparent 40%
+    ),
+    var(--sp-bg);
+}
+
+.reflection-content {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 30px 0 15px;
+  position: relative;
+}
+
+.reflection-mark {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--sp-lavender);
+  font-family: Georgia, serif;
+  font-size: 100px;
+  line-height: 0.8;
+  opacity: 0.8;
+}
+
+.reflection-content h2 {
+  margin-bottom: 35px;
+  font-size: clamp(34px, 5vw, 59px);
+  line-height: 1.3;
+  letter-spacing: -0.05em;
+}
+
+.reflection-content > p {
+  max-width: 710px;
+  margin-bottom: 19px;
+  color: #aaa5b3;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+
+/* 15. NEXT PROJECT CTA */
+
+.swiftpay-next-project {
+  min-height: 410px;
+  padding: 75px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  position: relative;
+  background:
+    radial-gradient(
+      ellipse at 80% 50%,
+      rgba(183, 162, 245, 0.18),
+      transparent 35%
+    ),
+    #e5deef;
+  color: #282332;
+  overflow: hidden;
+}
+
+.next-project-content {
+  position: relative;
+  z-index: 2;
+}
+
+.next-project-kicker {
+  display: block;
+  margin-bottom: 20px;
+  color: #826ca9;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+.next-project-content h2 {
+  margin-bottom: 18px;
+  font-size: clamp(43px, 6vw, 73px);
+  font-weight: 500;
+}
+
+.next-project-content h2 span {
+  color: #856bb2;
+}
+
+.next-project-content > p {
+  margin-bottom: 26px;
+  color: #756e80;
+  font-size: 13px;
+}
+
+.next-project-link {
+  min-height: 48px;
+  padding: 0 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(49, 39, 65, 0.3);
+  border-radius: 30px;
+  color: #302a3c;
+  font-size: 12px;
+  font-weight: 600;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.next-project-link span {
+  font-size: 17px;
+  transition: transform 0.3s ease;
+}
+
+.next-project-link:hover {
+  border-color: #302a3c;
+  background: #302a3c;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.next-project-link:hover span {
+  transform: translate(3px, -3px);
+}
+
+.next-project-orbit {
+  width: 260px;
+  height: 260px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.next-orbit-ring {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(120, 94, 160, 0.42);
+  border-radius: 50%;
+  position: absolute;
+  animation: swiftpay-spin 45s linear infinite;
+}
+
+.next-orbit-ring::before,
+.next-orbit-ring::after {
+  content: "";
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  position: absolute;
+  background: #987ec8;
+}
+
+.next-orbit-ring::before {
+  top: 15%;
+  left: 14%;
+}
+
+.next-orbit-ring::after {
+  right: 11%;
+  bottom: 20%;
+  width: 8px;
+  height: 8px;
+}
+
+.next-orbit-core {
+  width: 145px;
+  height: 145px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(120, 94, 160, 0.45);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d3c6e8, #eee8f4);
+  color: #8068ad;
+  font-family: var(--sp-display);
+  font-size: 57px;
+  font-weight: 600;
+}
+
+
+/* 16. FOOTER */
+
+.swiftpay-footer {
+  min-height: 105px;
+  padding: 25px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-top: 1px solid var(--sp-border);
+  background: var(--sp-bg);
+}
+
+.swiftpay-footer .footer-logo {
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+}
+
+.swiftpay-footer p,
+.swiftpay-footer > span {
+  margin: 0;
+  color: #898494;
+  font-size: 11px;
+}
+
+.swiftpay-footer > span {
+  text-align: right;
+}
+
+
+/* 17. ACCESSIBILITY */
+
+.swiftpay-page a:focus-visible {
+  outline: 2px solid var(--sp-lavender);
+  outline-offset: 5px;
+}
+
+.swiftpay-page a,
+.swiftpay-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+
+/* 18. TABLET RESPONSIVENESS */
+
+@media (max-width: 1000px) {
+  .swiftpay-hero {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .swiftpay-section {
+    padding: 95px 7%;
+  }
+
+  .swiftpay-hero-inner {
+    gap: 25px;
+  }
+
+  .swiftpay-hero h1 {
+    font-size: clamp(70px, 10vw, 105px);
+  }
+
+  .swiftpay-hero-visual {
+    width: 100%;
+  }
+
+  .swiftpay-hero-symbol {
+    width: 160px;
+    height: 160px;
+  }
+
+  .swiftpay-hero-symbol .symbol-mark {
+    font-size: 55px;
+  }
+
+  .project-meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .meta-card:nth-child(2) {
+    border-right: 0;
+  }
+
+  .meta-card:nth-child(3),
+  .meta-card:nth-child(4) {
+    border-top: 1px solid var(--sp-light-border);
+  }
+
+  .meta-card:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .objectives-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .journey-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 45px;
+  }
+
+  .journey-track::before {
+    display: none;
+  }
+
+  .journey-step {
+    padding-right: 20px;
+  }
+
+  .approach-layout,
+  .considerations-layout,
+  .outcome-layout {
+    gap: 55px;
+  }
+
+  .screen-image {
+    min-height: 300px;
+  }
+
+  .screen-card-featured .screen-image {
+    min-height: 430px;
+  }
+}
+
+
+/* 19. MID-SIZE TABLETS */
+
+@media (max-width: 850px) {
+  .swiftpay-hero {
+    min-height: auto;
+    padding-top: 85px;
+  }
+
+  .swiftpay-hero-inner {
+    grid-template-columns: 1fr 0.85fr;
+    gap: 15px;
+  }
+
+  .swiftpay-hero h1 {
+    font-size: clamp(65px, 9vw, 90px);
+  }
+
+  .swiftpay-hero-symbol {
+    width: 145px;
+    height: 145px;
+  }
+
+  .swiftpay-hero-symbol .symbol-mark {
+    font-size: 49px;
+  }
+
+  .swiftpay-hero-bottom {
+    margin-top: 55px;
+  }
+
+  .overview-layout,
+  .challenge-layout {
+    gap: 55px;
+  }
+
+  .journey-heading {
+    gap: 35px;
+  }
+
+  .screen-caption {
+    grid-template-columns: 100px minmax(0, 1fr);
+  }
+
+  .swiftpay-next-project {
+    padding-left: 7%;
+    padding-right: 7%;
+  }
+
+  .next-project-orbit {
+    width: 210px;
+    height: 210px;
+  }
+
+  .next-orbit-core {
+    width: 120px;
+    height: 120px;
+    font-size: 48px;
+  }
+}
+
+
+/* 20. MOBILE RESPONSIVENESS */
+
+@media (max-width: 700px) {
+  .swiftpay-nav {
+    min-height: 72px;
+    padding: 0 6%;
+  }
+
+  .swiftpay-logo {
+    width: 38px;
+    height: 38px;
+    font-size: 20px;
+  }
+
+  .swiftpay-nav .back-link {
+    gap: 7px;
+    font-size: 11px;
+  }
+
+  .swiftpay-hero {
+    min-height: auto;
+    padding: 75px 7% 25px;
+  }
+
+  .swiftpay-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .swiftpay-hero-content {
+    max-width: 100%;
+  }
+
+  .swiftpay-hero h1 {
+    font-size: clamp(75px, 17vw, 110px);
+  }
+
+  .swiftpay-hero .hero-description {
+    max-width: 450px;
+    font-size: 15px;
+  }
+
+  .swiftpay-hero .hero-tags {
+    margin-bottom: 35px;
+  }
+
+  .swiftpay-hero-visual {
+    width: min(100%, 370px);
+  }
+
+  .swiftpay-hero-symbol {
+    width: 145px;
+    height: 145px;
+  }
+
+  .swiftpay-hero-symbol .symbol-mark {
+    font-size: 49px;
+  }
+
+  .swiftpay-hero-symbol .symbol-name {
+    font-size: 14px;
+  }
+
+  .swiftpay-hero-symbol .symbol-caption {
+    font-size: 7px;
+  }
+
+  .swiftpay-orbit-label {
+    font-size: 7px;
+  }
+
+  .swiftpay-hero-bottom {
+    margin-top: 40px;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    font-size: 8px;
+  }
+
+  .swiftpay-section {
+    padding: 78px 7%;
+  }
+
+  .swiftpay-section .section-heading {
+    margin-bottom: 40px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .overview-layout,
+  .challenge-layout,
+  .approach-layout,
+  .journey-heading,
+  .considerations-layout,
+  .outcome-layout {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .overview-intro h2,
+  .challenge-title h2,
+  .approach-intro h2,
+  .considerations-intro h2 {
+    font-size: clamp(42px, 11vw, 62px);
+  }
+
+  .overview-copy {
+    padding-top: 0;
+  }
+
+  .project-meta-grid {
+    margin-top: 45px;
+  }
+
+  .meta-card {
+    min-height: 155px;
+    padding: 22px 13px 22px 0;
+  }
+
+  .meta-card:not(:first-child) {
+    padding-left: 13px;
+  }
+
+  .meta-card:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .meta-card h3 {
+    font-size: 15px;
+  }
+
+  .meta-card p {
+    font-size: 11px;
+  }
+
+  .section-main-title {
+    margin-bottom: 40px;
+    font-size: clamp(39px, 10vw, 59px) !important;
+  }
+
+  .objectives-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .objective-card {
+    min-height: 265px;
+    padding: 19px 16px;
+  }
+
+  .objective-icon {
+    margin: 25px 0 20px;
+  }
+
+  .objective-card h3 {
+    font-size: 16px;
+  }
+
+  .objective-card p {
+    font-size: 11px;
+  }
+
+  .approach-layout {
+    gap: 40px;
+  }
+
+  .journey-heading {
+    margin-bottom: 45px;
+    gap: 20px;
+  }
+
+  .journey-heading h2 {
+    font-size: clamp(46px, 12vw, 67px);
+  }
+
+  .journey-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 38px;
+  }
+
+  .journey-step p {
+    max-width: 190px;
+  }
+
+  .journey-disclaimer {
+    margin-top: 35px;
+    line-height: 1.7;
+  }
+
+  .showcase-heading {
+    margin-bottom: 38px;
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 17px;
+  }
+
+  .showcase-heading h2 {
+    font-size: clamp(43px, 11vw, 64px);
+  }
+
+  .screen-gallery {
+    grid-template-columns: 1fr;
+    gap: 38px;
+  }
+
+  .screen-card-featured {
+    grid-column: auto;
+  }
+
+  .screen-image {
+    min-height: 300px;
+    padding: 23px;
+  }
+
+  .screen-card-featured .screen-image {
+    min-height: 360px;
+    padding: 25px;
+  }
+
+  .screen-image img {
+    max-height: 340px;
+  }
+
+  .screen-card-featured .screen-image img {
+    max-height: 330px;
+  }
+
+  .screen-caption {
+    grid-template-columns: 100px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .screen-caption h3 {
+    font-size: 18px;
+  }
+
+  .screen-caption p {
+    font-size: 11px;
+  }
+
+  .considerations-layout {
+    gap: 35px;
+  }
+
+  .outcome-layout {
+    gap: 40px;
+  }
+
+  .outcome-stats {
+    gap: 10px;
+  }
+
+  .outcome-stat {
+    min-height: 135px;
+    padding: 17px;
+  }
+
+  .outcome-stat strong {
+    font-size: 43px;
+  }
+
+  .reflection-content h2 {
+    font-size: clamp(34px, 9vw, 49px);
+  }
+
+  .reflection-content > p {
+    font-size: 13px;
+  }
+
+  .swiftpay-next-project {
+    min-height: auto;
+    padding: 75px 7%;
+  }
+
+  .next-project-content h2 {
+    font-size: clamp(43px, 11vw, 62px);
+  }
+
+  .next-project-orbit {
+    display: none;
+  }
+
+  .swiftpay-footer {
+    padding: 25px 7%;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .swiftpay-footer p {
+    max-width: 180px;
+    font-size: 10px;
+  }
+
+  .swiftpay-footer > span {
+    width: 100%;
+    text-align: left;
+  }
+}
+
+
+/* 21. SMALL MOBILE */
+
+@media (max-width: 390px) {
+  .swiftpay-hero h1 {
+    font-size: 70px;
+  }
+
+  .swiftpay-hero-bottom {
+    flex-direction: column;
+  }
+
+  .swiftpay-orbit-label {
+    font-size: 6px;
+    letter-spacing: 0.16em;
+  }
+
+  .objectives-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .objective-card {
+    min-height: 225px;
+  }
+
+  .journey-track {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .screen-image,
+  .screen-card-featured .screen-image {
+    min-height: 270px;
+    padding: 17px;
+  }
+
+  .screen-caption {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .screen-caption > span {
+    padding-top: 0;
+  }
+
+  .outcome-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .outcome-stat:first-child {
+    grid-column: auto;
+  }
+
+  .consideration-item {
+    grid-template-columns: 27px minmax(0, 1fr) 18px;
+    gap: 10px;
+  }
+
+  .swiftpay-footer {
+    align-items: flex-start;
+  }
+}
+
+
+/* 22. REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .swiftpay-page {
+    scroll-behavior: auto;
+  }
+
+  .swiftpay-page *,
+  .swiftpay-page *::before,
+  .swiftpay-page *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
