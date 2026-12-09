@@ -238,21 +238,55 @@ p {
 
 .menu-toggle {
   display: none;
-  width: 44px;
-  height: 44px;
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: var(--surface);
   cursor: pointer;
 }
 
 .menu-toggle span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
   display: block;
-  width: 19px;
+  width: 18px;
   height: 2px;
-  margin: 5px auto;
+  margin: 0;
   background: var(--text);
-  transition: .3s ease;
+  border-radius: 10px;
+  transform: translate(-50%, -50%);
+  transition: all 0.3s ease;
+}
+
+.menu-toggle span:nth-child(1) {
+  top: calc(50% - 6px);
+}
+
+.menu-toggle span:nth-child(2) {
+  top: 50%;
+}
+
+.menu-toggle span:nth-child(3) {
+  top: calc(50% + 6px);
+}
+
+/* Transform hamburger into a complete X */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  top: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 /* =========================================
@@ -612,7 +646,27 @@ p {
   font-size: .65rem;
   letter-spacing: .12em;
 }
+@media (max-width: 700px) {
+  .project-arrow {
+    width: 36px;
+    height: 36px;
+    right: 14px;
+    bottom: 14px;
 
+    font-size: 1.1rem;
+    background: rgba(167, 139, 250, 0.16);
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    color: #c4b5fd;
+
+    backdrop-filter: none;
+  }
+
+  .project-card:hover .project-arrow {
+    transform: none;
+    background: rgba(167, 139, 250, 0.16);
+    color: #c4b5fd;
+  }
+}
 .project-arrow {
   position: absolute;
   right: 20px;
